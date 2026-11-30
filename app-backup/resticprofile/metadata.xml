@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-	<maintainer type="person" proxied="yes">
-		<email>web@inode64.com</email>
-		<description>The INODE64 Gentoo Project</description>
+	<maintainer type="person">
+		<email>scotte@warped.com</email>
 	</maintainer>
+	<longdescription lang="en">
+		resticprofile is a wrapper around restic that manages configuration
+		profiles, scheduling, lock handling, and monitoring. Packaging
+		originally came from the INODE64 Gentoo overlay.
+	</longdescription>
+	<use>
+		<flag name="selfupdate">Keep the upstream self-update command; without it the binary is built like the upstream release binaries, which rely on the package manager for updates</flag>
+	</use>
 	<upstream>
 		<remote-id type="github">creativeprojects/resticprofile</remote-id>
 	</upstream>
