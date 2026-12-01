@@ -1,28 +1,27 @@
-# Copyright 1999-2015 Gentoo Foundation
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=7
+EAPI=8
+
 inherit toolchain-funcs
 
 MY_P=${P//./_}
 
 DESCRIPTION="A program to analyze and adjust MP3 files to same volume"
-HOMEPAGE="http://mp3gain.sourceforge.net/"
-SRC_URI="mirror://sourceforge/${PN}/${MY_P}-src.zip"
+HOMEPAGE="https://mp3gain.sourceforge.net/"
+SRC_URI="https://downloads.sourceforge.net/mp3gain/${MY_P}-src.zip"
+S=${WORKDIR}
 
 LICENSE="LGPL-2.1"
 SLOT="0"
-KEYWORDS="alpha amd64 hppa ppc ppc64 sparc x86 ~amd64-linux ~x86-linux ~ppc-macos ~x86-macos"
-IUSE=""
+KEYWORDS="~amd64 ~x86"
 
-RDEPEND=""
-DEPEND="app-arch/unzip
-		media-sound/mpg123"
-
-S=${WORKDIR}
+BDEPEND="app-arch/unzip"
+DEPEND="media-sound/mpg123"
+RDEPEND="media-sound/mpg123"
 
 src_prepare() {
-	eapply_user
+	default
 
 	sed -i \
 		-e 's:CFLAGS= -Wall -O2:CFLAGS+= -Wall:' \
@@ -31,9 +30,9 @@ src_prepare() {
 }
 
 src_compile() {
-	emake CC="$(tc-getCC)" || die
+	emake CC="$(tc-getCC)"
 }
 
 src_install() {
-	dobin mp3gain || die
+	dobin mp3gain
 }
