@@ -13,7 +13,7 @@ SRC_URI="https://github.com/creativeprojects/resticprofile/archive/v${PV}.tar.gz
 # Go dependencies (derived from the v0.35.0 dependency set).
 LICENSE="GPL-3 Apache-2.0 BSD BSD-2 ISC MPL-2.0"
 SLOT="0"
-KEYWORDS="~amd64 ~arm ~arm64 ~riscv"
+KEYWORDS="~amd64 ~arm64"
 IUSE="selfupdate"
 
 RDEPEND="app-backup/restic"

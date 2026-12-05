@@ -12,7 +12,7 @@ SRC_URI="https://github.com/ScottESanDiego/${PN}/archive/refs/tags/${PV}.tar.gz 
 # Licenses of the Go dependencies.
 LICENSE="Apache-2.0 BSD MIT"
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="~amd64 ~arm64"
 RESTRICT="mirror"
 
 RDEPEND="app-misc/ca-certificates"

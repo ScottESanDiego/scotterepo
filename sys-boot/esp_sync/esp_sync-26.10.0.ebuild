@@ -16,12 +16,23 @@ SRC_URI="https://github.com/ScottESanDiego/${PN}/archive/refs/tags/${PV}.tar.gz 
 
 LICENSE="BSD BSD-2"
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="~amd64 ~arm64"
 
 # go.mod requires go >= 1.27.0
 BDEPEND=">=dev-lang/go-1.27.0"
 
 RESTRICT="mirror"
+
+# Go module downloads require network access during the build.
+pkg_setup() {
+	if has network-sandbox ${FEATURES}; then
+		eerror "Go module downloads require network access during the build."
+		eerror "Add this line to /etc/portage/package.env:"
+		eerror "sys-boot/${PN} no-net-sandbox"
+		eerror "The no-net-sandbox environment must set FEATURES=\"-network-sandbox\"."
+		die "Disable network-sandbox for this package"
+	fi
+}
 
 # -buildvcs=false: the release archive has no VCS repo, and go 1.27 errors
 # out when stamping fails instead of skipping.

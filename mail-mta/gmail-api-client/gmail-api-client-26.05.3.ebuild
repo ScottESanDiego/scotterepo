@@ -1,52 +1,56 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
 #
-# Requires 'FEATURES="-network-sandbox"' to build.
+# Requires 'FEATURES="-network-sandbox"' to build, since 'go build' fetches
+# modules from goproxy instead of vendored distfiles.  This is provided by
+# the 'no-net-sandbox' entry for mail-mta/gmail-api-client in package.env.
+#
+# Upstream moved from codeberg.org to GitHub, so this version fetches from
+# GitHub again.
 #
 
-EAPI=8
+EAPI=9
 
 inherit go-module
 
-DESCRIPTION="MTA that uses the Google GMail API for submission "
-HOMEPAGE="https://codeberg.org/scotte/gmail-api-client"
+DESCRIPTION="MTA that uses the Google GMail API for submission"
+HOMEPAGE="https://github.com/ScottESanDiego/gmail-api-client"
+SRC_URI="https://github.com/ScottESanDiego/${PN}/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
 
-EGO_PN="codeberg.org/scotte/${PN}"
-SRC_URI="https://codeberg.org/scotte/gmail-api-client/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
-
-BDEPEND=">=dev-lang/go-1.26"
-
-DEPEND="${RDEPEND}"
-
-S="${WORKDIR}/${PN}"
-
+# gmail-api-client itself plus the licenses of its statically linked
+# Go dependencies.
 LICENSE="Apache-2.0 BSD BSD-2 ISC MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
+BDEPEND=">=dev-lang/go-1.26"
+
 RESTRICT="mirror"
 
-OWNERS="/etc/mail/gmail-api-transport/config.json.example:mail:mail"
-
+# Go module downloads require network access during the build.
 pkg_setup() {
 	if has network-sandbox ${FEATURES}; then
-		eerror "==========================================================="
-		eerror "This package explicitly requires network access to compile."
-		eerror "Your system currently has the network sandbox enabled."
-		eerror ""
-		eerror "Please build this package with the sandbox disabled:"
-		eerror "FEATURES=\"-network-sandbox\" emerge -a category/package"
-		eerror "==========================================================="
-		die "Build aborted: network-sandbox is enabled in FEATURES."
+		eerror "Go module downloads require network access during the build."
+		eerror "Add this line to /etc/portage/package.env:"
+		eerror "mail-mta/${PN} no-net-sandbox"
+		eerror "The no-net-sandbox environment must set FEATURES=\"-network-sandbox\"."
+		die "Disable network-sandbox for this package"
 	fi
 }
 
+# -buildvcs=false: the release archive has no VCS repo, and go 1.27 errors
+# out when stamping fails instead of skipping.
 src_compile() {
-	ego build -o gmail-api-transport cmd/gmail-api-transport/main.go
-	ego build -o gmail-api-transport-get-token cmd/gmail-api-transport-get-token/main.go
+	ego build -buildvcs=false -ldflags "-s" -o gmail-api-transport \
+		./cmd/gmail-api-transport || die
+	ego build -buildvcs=false -ldflags "-s" -o gmail-api-transport-get-token \
+		./cmd/gmail-api-transport-get-token || die
 }
 
 src_install() {
 	dobin gmail-api-transport
 	dobin gmail-api-transport-get-token
-	insinto /usr/share/doc/${PF}/examples
-	doins config.json.example
+	docinto examples
+	dodoc config.json.example
 }

@@ -3,6 +3,8 @@
 
 EAPI=8
 
+# Minimum dev-lang/rust slot needed by the locked crate set; rust.eclass
+# turns this into the versioned dependency and selects the toolchain slot.
 RUST_MIN_VER="1.85.0"
 
 CRATES="
@@ -157,7 +159,7 @@ LICENSE="GPL-3+"
 # Dependent crate licenses
 LICENSE+=" Apache-2.0 BSD MIT MPL-2.0 Unicode-3.0"
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="~amd64 ~arm64"
 
 src_configure() {
 	cargo_src_configure --locked

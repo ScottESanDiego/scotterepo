@@ -3,6 +3,8 @@
 
 EAPI=8
 
+# Minimum dev-lang/rust slot needed by the locked crate set; rust.eclass
+# turns this into the versioned dependency and selects the toolchain slot.
 RUST_MIN_VER="1.98.1"
 
 CRATES="
@@ -132,7 +134,7 @@ LICENSE="BSD-2"
 # Dependent crate licenses
 LICENSE+=" 0BSD Apache-2.0 BSD MIT Unicode-3.0 Unlicense ZLIB"
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="~amd64 ~arm64"
 
 DOCS=( README.md )
 

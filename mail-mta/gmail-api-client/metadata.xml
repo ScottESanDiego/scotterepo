@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-<maintainer type="person">
-        <email>scotte@warped.com</email>
-</maintainer>
-<upstream>
-        <remote-id type="codeberg">scotte/gmail-api-client</remote-id>
-        <remote-id type="github">ScottESanDiego/gmail-api-client</remote-id>
-</upstream>
-<longdescription lang="en">
-</longdescription>
+	<maintainer type="person">
+		<email>scotte@warped.com</email>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">ScottESanDiego/gmail-api-client</remote-id>
+	</upstream>
 </pkgmetadata>

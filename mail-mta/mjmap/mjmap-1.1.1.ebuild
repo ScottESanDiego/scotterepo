@@ -9,7 +9,6 @@ DESCRIPTION="Sendmail-compatible JMAP client"
 HOMEPAGE="https://git.sr.ht/~rockorager/mjmap"
 SRC_URI="
 	https://git.sr.ht/~rockorager/${PN}/archive/v${PV}.tar.gz -> ${P}.tar.gz
-	https://github.com/ScottESanDiego/scotterepo/releases/download/mjmap-${PV}/${P}-vendor.tar.xz
 "
 S="${WORKDIR}/${PN}-v${PV}"
 
@@ -38,6 +37,17 @@ BDEPEND="
 	acct-user/mail
 	app-text/scdoc
 "
+
+# Go module downloads require network access during the build.
+pkg_setup() {
+	if has network-sandbox ${FEATURES}; then
+		eerror "Go module downloads require network access during the build."
+		eerror "Add this line to /etc/portage/package.env:"
+		eerror "mail-mta/${PN} no-net-sandbox"
+		eerror "The no-net-sandbox environment must set FEATURES=\"-network-sandbox\"."
+		die "Disable network-sandbox for this package"
+	fi
+}
 
 PATCHES=( "${FILESDIR}/${P}-system-config.patch" )
 
