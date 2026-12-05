@@ -26,6 +26,9 @@ KEYWORDS="~amd64 ~arm64"
 
 BDEPEND=">=dev-lang/go-1.26"
 
+# The merge-time 'mail' group ownership of the example config.
+RDEPEND="acct-user/mail"
+
 RESTRICT="mirror"
 
 # Go module downloads require network access during the build.
@@ -51,6 +54,16 @@ src_compile() {
 src_install() {
 	dobin gmail-api-transport
 	dobin gmail-api-transport-get-token
-	docinto examples
-	dodoc config.json.example
+
+	# Upstream ships only an example configuration; install it for the
+	# administrator to copy to config.json.
+	insinto /etc/mail/gmail-api-transport
+	newins config.json.example config.json.example
+	fperms 0640 /etc/mail/gmail-api-transport/config.json.example
+	fowners mail:mail /etc/mail/gmail-api-transport/config.json.example
+}
+
+pkg_postinst() {
+	elog "Copy ${EROOT}/etc/mail/gmail-api-transport/config.json.example"
+	elog "to config.json and fill in your Google API credentials."
 }

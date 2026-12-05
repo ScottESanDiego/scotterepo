@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-<maintainer type="person">
-<email>scotte@warped.com</email>
-</maintainer>
-<longdescription lang="en">
-	Remove files from a directory if they aren't actively used by qBittorrent
-</longdescription>
+	<maintainer type="person">
+		<email>scotte@warped.com</email>
+	</maintainer>
+	<longdescription lang="en">
+		qbittorrent-filesync is a small cleanup tool for seedbox and media
+		server setups. It periodically inspects a download directory and
+		removes files that are no longer seeded or otherwise referenced by
+		the running qBittorrent instance, keeping disk usage in check
+		without manual pruning.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">ScottESanDiego/qbittorrent-filesync</remote-id>
+	</upstream>
 </pkgmetadata>

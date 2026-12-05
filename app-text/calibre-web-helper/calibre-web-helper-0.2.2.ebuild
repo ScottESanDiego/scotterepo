@@ -136,13 +136,10 @@ LICENSE+=" 0BSD Apache-2.0 BSD MIT Unicode-3.0 Unlicense ZLIB"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-DOCS=( README.md )
-
 src_configure() {
 	cargo_src_configure --locked
 }
 
 src_install() {
 	cargo_src_install
-	einstalldocs
 }

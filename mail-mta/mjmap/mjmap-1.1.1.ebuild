@@ -34,6 +34,7 @@ RDEPEND="
 	)
 "
 BDEPEND="
+	>=dev-lang/go-1.20:=
 	acct-user/mail
 	app-text/scdoc
 "
@@ -71,7 +72,6 @@ src_install() {
 	use mta && dosym mjmap /usr/bin/sendmail
 
 	doman mjmap.1
-	einstalldocs
 
 	insinto /etc/mail
 	newins config_sample.scfg mjmap

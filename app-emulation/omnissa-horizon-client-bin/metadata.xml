@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>scotte@warped.com</email>
+	</maintainer>
+	<longdescription lang="en">
+		Prebuilt Omnissa Horizon Client packages, including the PCoIP
+		transport, USB redundancy, and FileAssociation components shipped
+		in Omnissa's Linux tarball.
+	</longdescription>
+</pkgmetadata>

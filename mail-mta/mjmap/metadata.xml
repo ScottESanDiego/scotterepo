@@ -12,7 +12,4 @@
 		EmailSubmission resource. It accepts a sendmail-compatible command
 		line and reads RFC-formatted messages from standard input.
 	</longdescription>
-	<upstream>
-		<remote-id type="sourcehut">~rockorager/mjmap</remote-id>
-	</upstream>
 </pkgmetadata>

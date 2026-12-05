@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>scotte@warped.com</email>
+	</maintainer>
+	<longdescription lang="en">
+		Local Crowdsec collection that detects SSH authentication timeout
+		attacks. It installs a custom parser and collection for the
+		scotte/ssh hub; activate it after merge with "cscli collections
+		install scotte/ssh".
+	</longdescription>
+</pkgmetadata>

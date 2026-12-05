@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-<maintainer type="person">
-<email>scotte@warped.com</email>
-</maintainer>
-<use>
-	<flag name="static">Statically link libpcap</flag>
-</use>
-<longdescription lang="en">
-</longdescription>
+	<maintainer type="person">
+		<email>scotte@warped.com</email>
+	</maintainer>
+	<use>
+		<flag name="static">Statically link libpcap</flag>
+	</use>
+	<longdescription lang="en">
+		virtwold is a small daemon that wakes sleeping libvirt virtual
+		machines on demand. It listens for Wake-on-LAN magic packets on a
+		configured interface or bridge and forwards them to the matching
+		libvirt domains, so VMs can be powered off when idle and woken over
+		the network just like physical hosts.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">ScottESanDiego/virtwold</remote-id>
+	</upstream>
 </pkgmetadata>

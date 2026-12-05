@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-<maintainer type="person">
-<email>scotte@warped.com</email>
-</maintainer>
-<longdescription lang="en">
-</longdescription>
+	<maintainer type="person">
+		<email>scotte@warped.com</email>
+	</maintainer>
+	<longdescription lang="en">
+		GoTTY turns any command line program into a web application: the
+		process terminal output is rendered in the browser and keystrokes
+		are sent back over a WebSocket. This package builds the actively
+		maintained sorenisanerd fork. It supports terminal sharing and
+		optional credential and TLS protection, and is typically used to
+		expose interactive utilities on internal servers.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">sorenisanerd/gotty</remote-id>
+	</upstream>
 </pkgmetadata>

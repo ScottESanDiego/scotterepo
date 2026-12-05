@@ -2,13 +2,13 @@ EAPI="8"
 
 DESCRIPTION="Crowdsec collection: Exim SMTP abuse detection"
 HOMEPAGE="https://scotte.ai/"
+S="${T}"
+
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 RDEPEND=">=net-analyzer/crowdsec-1.7.8-r1"
-
-S="${T}"
 
 src_install() {
 	insinto /etc/crowdsec/collections

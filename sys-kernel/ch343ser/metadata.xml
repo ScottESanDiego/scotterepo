@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-<maintainer type="person">
-<email>scotte@warped.com</email>
-</maintainer>
-<longdescription lang="en">
-</longdescription>
+	<maintainer type="person">
+		<email>scotte@warped.com</email>
+	</maintainer>
+	<longdescription lang="en">
+		Out-of-tree Linux kernel driver for WCH CH343, CH344, and CH347
+		USB-to-serial converter chips. These devices are not handled by
+		the in-kernel ch341 driver; this package builds the vendor
+		maintained driver as a kernel module.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">WCHSoftGroup/ch343ser_linux</remote-id>
+	</upstream>
 </pkgmetadata>

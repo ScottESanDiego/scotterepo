@@ -1,4 +1,4 @@
-# ebuild for CH343 USB Serial Driver
+# ebuild for Nuvoton NCT6687-R hardware monitoring driver
 
 EAPI=8
 
@@ -17,6 +17,6 @@ KEYWORDS="~amd64 ~x86"
 src_compile() {
 	local modlist=( nct6687 )
 	local modargs=( KERNELDIR=${KERNEL_DIR} )
-	cp ${FILESDIR}/Makefile.gentoo ${S}/Makefile
+	cp "${FILESDIR}"/Makefile.gentoo "${S}"/Makefile || die
 	linux-mod-r1_src_compile
 }

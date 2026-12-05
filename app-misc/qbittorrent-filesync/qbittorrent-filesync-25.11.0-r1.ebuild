@@ -21,8 +21,8 @@ LICENSE="Apache-2.0 BSD BSD-2 ISC MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-# go.mod requires go >= 1.24
-BDEPEND=">=dev-lang/go-1.24"
+# go.mod requires go >= 1.25
+BDEPEND=">=dev-lang/go-1.25:="
 
 RESTRICT="mirror"
 

@@ -22,7 +22,7 @@ KEYWORDS="~amd64 ~arm64"
 IUSE="static"
 
 # libpcap is needed at build time via cgo.
-BDEPEND=">=dev-lang/go-1.21"
+BDEPEND=">=dev-lang/go-1.25:="
 DEPEND="net-libs/libpcap
 	app-emulation/libvirt
 	static? ( net-libs/libpcap[static-libs(+)] )"

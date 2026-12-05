@@ -18,7 +18,7 @@ SRC_URI="https://github.com/sorenisanerd/gotty/archive/v${PV}.tar.gz -> ${P}.tar
 # gotty itself plus the licenses of its statically linked Go dependencies.
 LICENSE="MPL-2.0 Apache-2.0 BSD BSD-2 MIT"
 SLOT="0"
-KEYWORDS="~amd64 ~arm64"
+KEYWORDS="~amd64"
 
 BDEPEND=">=dev-lang/go-1.21"
 

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>scotte@warped.com</email>
+	</maintainer>
+	<longdescription lang="en">
+		rustyfan is a fan control daemon for Linux written in Rust. It
+		reads temperatures from hwmon sensors and drives PWM fans along
+		configurable curves defined in a TOML file under /etc/rustyfan,
+		replacing vendor fan utilities with a single small service.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">ScottESanDiego/rustyfan</remote-id>
+	</upstream>
+</pkgmetadata>

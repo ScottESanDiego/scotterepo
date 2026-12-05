@@ -7,6 +7,10 @@ EAPI=8
 # was previously pinned via git-r3.
 COMMIT="ee24def8148990645fad8a3c0f5b453a8409bc90"
 
+# Minimum dev-lang/rust slot required by Cargo.toml (rust-version = "1.94");
+# rust.eclass turns this into the versioned dependency and selects the slot.
+RUST_MIN_VER="1.94.0"
+
 CRATES="
 	aho-corasick@1.1.4
 	anstream@1.0.0

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>scotte@warped.com</email>
+	</maintainer>
+	<longdescription lang="en">
+		Local Crowdsec collection that detects Exim SMTP abuse, including
+		authentication abuse from untrusted sources. It installs parsers,
+		a scenario, and a collection for the scotte/exim hub; activate it
+		after merge with "cscli collections install scotte/exim".
+	</longdescription>
+</pkgmetadata>

@@ -2,8 +2,7 @@
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
 	<maintainer type="person">
-		<email>maintainer@example.com</email>
-		<name>Package Maintainer</name>
+		<email>scotte@warped.com</email>
 	</maintainer>
 	<longdescription lang="en">
 		nft-blackhole is a daemon for blocking IP addresses based on country

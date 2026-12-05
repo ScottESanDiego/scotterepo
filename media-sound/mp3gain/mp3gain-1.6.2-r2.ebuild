@@ -9,7 +9,7 @@ MY_P=${P//./_}
 
 DESCRIPTION="A program to analyze and adjust MP3 files to same volume"
 HOMEPAGE="https://mp3gain.sourceforge.net/"
-SRC_URI="https://downloads.sourceforge.net/mp3gain/${MY_P}-src.zip"
+SRC_URI="https://downloads.sourceforge.net/project/${PN}/${PN}/${PV}/${MY_P}-src.zip"
 S=${WORKDIR}
 
 LICENSE="LGPL-2.1"

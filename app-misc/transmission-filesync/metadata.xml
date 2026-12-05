@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-<maintainer type="person">
-<email>scotte@warped.com</email>
-</maintainer>
-<longdescription lang="en">
-	Remove files from a directory if they aren't actively used by Transmission
-</longdescription>
+	<maintainer type="person">
+		<email>scotte@warped.com</email>
+	</maintainer>
+	<longdescription lang="en">
+		transmission-filesync is a small cleanup tool for seedbox and media
+		server setups. It periodically inspects a download directory and
+		removes files that are no longer seeded or otherwise referenced by
+		the running Transmission daemon, keeping disk usage in check
+		without manual pruning.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">ScottESanDiego/transmission-filesync</remote-id>
+	</upstream>
 </pkgmetadata>

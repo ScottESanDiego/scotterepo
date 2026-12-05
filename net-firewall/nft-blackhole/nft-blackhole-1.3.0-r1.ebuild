@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{10..14} )
+PYTHON_COMPAT=( python3_{10..15} )
 
 inherit python-single-r1 systemd
 
@@ -79,9 +79,6 @@ src_install() {
 		newinitd "${FILESDIR}"/nft-blackhole.initd nft-blackhole
 		newconfd "${FILESDIR}"/nft-blackhole.confd nft-blackhole
 	fi
-
-	# Install documentation
-	dodoc README.md
 
 	# Create necessary directories
 	keepdir /var/lib/nft-blackhole

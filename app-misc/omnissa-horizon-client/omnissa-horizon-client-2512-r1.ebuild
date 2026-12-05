@@ -105,8 +105,6 @@ src_install() {
 	doins -r share/pixmaps
 	#doins -r share/X11
 
-	dodoc -r share/doc
-
 	cd "${WORKDIR}"/Omnissa-Horizon-PCoIP-"${PV}"-"${VER2}".x64/usr
 	insinto /usr/lib64
 	doins lib/libpcoip_client.so

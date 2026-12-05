@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>scotte@warped.com</email>
+	</maintainer>
+	<use>
+		<flag name="forcetheme">Patch the desktop entries to start the client with the Materia GTK theme</flag>
+		<flag name="systemd">Install systemd units for the USB arbitrator and related helper daemons</flag>
+		<flag name="usb">Install support for the USB redundancy feature</flag>
+		<flag name="wayland">Enable Wayland session support</flag>
+	</use>
+	<longdescription lang="en">
+		Omnissa Horizon Client is the Linux desktop client for connecting
+		to Omnissa (formerly VMware) Horizon virtual desktops and
+		published applications over the PCoIP protocol.
+	</longdescription>
+</pkgmetadata>
