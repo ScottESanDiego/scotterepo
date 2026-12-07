@@ -1,0 +1,10 @@
+[Unit]
+Description=rustyfan - Fan control daemon based on temperature
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/rustyfan --config /etc/rustyfan/config.toml
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
